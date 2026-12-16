@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'">
+<title>Lendas Engine Tools · Desempenho</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1015;color:#edf0f4;font:15px/1.5 "Segoe UI",sans-serif;--green:#baf760;--purple:#b49bff;--edge:#303641;--sub:#abb5c5;color-scheme:dark}
+main,header{max-width:1240px;margin:auto;padding:0 4%}header,.row,nav,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{height:76px;justify-content:space-between}header b{font-size:17px;letter-spacing:1px}svg{vertical-align:middle;margin-right:8px}
+header span,.muted,small,label{color:var(--sub);font-size:13px}header span{letter-spacing:1px}main{padding-bottom:50px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-1.4px;margin:8px 0}
+h2{font-size:18px}h3{font-size:15px}section,article{border:1px solid var(--edge);border-radius:16px;background:#161a22;padding:22px;min-width:0}
+.hero{background:linear-gradient(90deg,#151920 10%,#151920fa 32%,#12161c99 60%,#12161c0d),url(chase.png) center 55%/cover;padding:28px}
+.tag{font:bold 11px/1.4 monospace;letter-spacing:1.6px;color:var(--green)}.hero p{color:#ced5e1;margin-bottom:20px;max-width:450px}
+button,input,select{border:1px solid #404857;background:#202631;color:#f2f5fa;border-radius:8px;padding:10px 14px;font:600 14px "Segoe UI",sans-serif}
+button,select{cursor:pointer}button:hover{border-color:var(--green)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #eef9cc;outline-offset:3px}
+.primary{background:var(--green);color:#142008;border-color:transparent}.primary:hover{background:#d4ff99}button:disabled{opacity:.5;cursor:default}
+nav{margin:20px 0;gap:12px}input,select{display:block;padding:8px 10px;margin-top:4px;max-width:100%}input[type=number]{width:100px}
+#col{width:145px}#export{margin-left:auto;align-self:end}#status{font-size:14px;color:#efc776;margin-bottom:14px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+article{padding:17px 20px}article strong{display:block;font-size:32px;letter-spacing:-1px;font-variant-numeric:tabular-nums}article span{color:var(--sub);font-size:13px}
+.good,.green{color:var(--green)}.bad{color:#ff968d}.purple{color:var(--purple)}
+.between{justify-content:space-between}.legend{font-size:13px}canvas{display:block;width:100%;height:248px;margin-top:12px}
+#cursor{font:13px monospace;color:#d2dbe7;min-height:20px} .bottom{display:grid;grid-template-columns:1.08fr 1fr;gap:14px;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px 0;border-bottom:1px solid var(--edge)}
+td:first-child,th:first-child{text-align:left;color:var(--sub)}th{font-size:13px}#advice{margin:12px 0;color:#dce1ec}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600}details p{margin:12px 0;color:#c9d4e2}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--green);font-size:13px}footer{margin-top:22px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.bottom{grid-template-columns:1fr}.hero{background-position:33% center}#export{margin-left:0}}
+@media(max-width:520px){header span{display:none}article,section,.hero{padding:14px}article strong{font-size:25px}.hero{background-image:linear-gradient(#151920ce,#151920ed),url(chase.png)}}
+</style>
+<header><b><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path fill="#baf760" d="M10 3h7L8 22h20l-3 6H0zM21 3h6l-7 15h-6zM30 3h4l-7 15h-4z"/></svg>LENDAS <span>ENGINE TOOLS</span></b><span>● &nbsp; PROCESSAMENTO LOCAL &nbsp; / &nbsp; 1.0</span></header>
+<main>
+<section class="hero"><div class="tag">ANÁLISE DE DESEMPENHO</div><h1>Tempo de quadro</h1>
+<p>Compare duas voltas e descubra onde o jogo perde fluidez.</p>
+<div class="row"><button id="a" class="primary">↑ &nbsp; Abrir CSV base</button><button id="b">+ &nbsp; Comparar CSV</button><button id="demo">Exemplo</button></div>
+<input hidden type="file" id="file" accept=".csv,.tsv" style="display:none"></section>
+<nav aria-label="Parâmetros">
+<label>Meta de FPS<select id="target"><option>30</option><option selected>60</option><option>90</option><option>120</option><option>144</option><option>165</option><option>240</option></select></label>
+<label>Coluna em ms<input id="col" value="FrameTime" maxlength="100"></label>
+<label>Ignorar início<input id="skip" type="number" value="0" min="0" step="1"></label>
+<button id="export">↓ &nbsp; Relatório JSON</button></nav>
+<div role="status" id="status"></div>
+<div id="results">
+<div class="grid" id="metrics"></div>
+<p id="verdict" style="margin:0 0 16px;color:#ced5e1"></p>
+<section><div class="row between"><h2>Estabilidade por quadro</h2><div class="legend"><span class="purple">● Base</span><span id="legendB" class="green">● Comparação</span><span id="budget"></span></div></div>
+<canvas id="plot" tabindex="0" role="img" aria-label="Tempos em milissegundos. Use as setas para navegar pelos quadros."></canvas>
+<div id="cursor" aria-live="polite"></div></section>
+<div class="bottom"><section><h2>Resumo da captura</h2><table id="table"></table></section>
+<section><span class="tag">UNREAL ENGINE</span><h2>O que testar primeiro</h2><p id="advice"></p><small id="timing"></small>
+<details open><summary>Montar um teste reversível</summary>
+<p class="muted">Consulte o valor atual no console da Unreal digitando só o nome da variável. Ajuste um parâmetro por vez numa sessão de teste.</p>
+<div class="row"><label>Parâmetro<select id="kind"><option value="resolution">r.ScreenPercentage</option><option value="shadows">sg.ShadowQuality</option></select></label><label>Atual<input type="number" id="current" placeholder="Valor"></label><label>Teste<input type="number" id="trial" value="90"></label></div>
+<pre id="plan"></pre><button id="savePlan">Baixar roteiro de teste</button></details></section></div>
+</div>
+<details><summary>Como capturar e interpretar os dados</summary>
+<p>Em uma versão de desenvolvimento compatível, use <code>csvprofile start</code> e <code>csvprofile stop</code> no console. Procure o arquivo em Saved/Profiling/CSV. Repita o percurso com a mesma câmera, clima e resolução. Abra a base primeiro e a comparação depois.</p>
+<p>Use uma linha por quadro e tempos em milissegundos. Aceita vírgula, ponto e vírgula ou tabulação. Para números com vírgula decimal, separe as colunas por ponto e vírgula ou tabulação. Máximo de 16 MiB por arquivo. Os nomes GPU, GameThread e RenderThread são opcionais.</p>
+<p>FPS médio usa o tempo médio. O 1% low usa a média dos tempos do 1% mais lento. P99 é o tempo que cobre 99% dos quadros. Ao comparar comprimentos diferentes, o gráfico alinha números de quadro e cada resumo usa sua captura inteira.</p>
+<p>Confira a imagem no jogo. Diminuir a resolução pode reduzir nitidez e diminuir sombras pode alterar a iluminação. O valor de retorno depende do que você informar. O painel não executa comandos nem altera seu projeto.</p></details>
+<footer class="muted">Lendas Engine Tools · MIT · Dados processados neste navegador</footer>
+</main>
+<script src="frames.js"></script><script src="panel.js"></script>
+</html>

@@ -1,6 +1,16 @@
 # Lendas Engine Tools
 
-**Build a coastal driving scene. Compare tire slip. Find slow frames.**
+**Find slow frames, compare Unreal settings and build a coastal driving scene.**
+
+[Download v1.0.0](https://github.com/arthurguilherme18042013-lab/lendas-engine-tools/releases/tag/v1.0.0) · [Guia de instalação](GUIDE.md) · [Report a bug](https://github.com/arthurguilherme18042013-lab/lendas-engine-tools/issues/new)
+
+**Start in 30 seconds.** Extract the ZIP, open `index.html` in a modern browser and try the built-in synthetic demo. The dashboard is in Brazilian Portuguese. No server, account or Python installation required for the browser tools. All captures stay on your machine.
+
+**Teste com a gente.** Abra `example.csv` e depois `optimized.csv`. Experimente uma captura própria. Qual coluna faltou? Qual pico o painel não explicou? [Conte como foi](https://github.com/arthurguilherme18042013-lab/lendas-engine-tools/issues/new) com seu navegador, versão do motor e um exemplo fictício mínimo. Remova dados pessoais e caminhos privados.
+
+### Offline dashboard
+
+Compare average FPS, 1% lows, P99, slow-frame streaks and individual spikes. Export a local JSON summary. The Unreal panel generates an A/B test plan for screen percentage or shadows using the original value you supply. It never executes commands or edits engine files. Its suggestions are heuristics. Check the [workflow and limitations](GUIDE.md) before using it on a real capture.
 
 ![Cobalt coupe on a Brazilian beachfront avenue, rendered in Blender](chase.png)
 
@@ -81,6 +91,6 @@ Uma média alta ainda pode esconder travadas. Confira o pior quadro e a sequênc
 
 ## Contributing
 
-Please include a minimal synthetic CSV, expected result and a regression test for parser changes. Avoid sharing raw project captures or personal paths. Run `python -m unittest` before submitting a patch.
+Please include a minimal synthetic CSV, expected result and a regression test for parser changes. Avoid sharing raw project captures or personal paths. Run `python -m unittest` and `node --test frames.test.js` (Node 20+) before submitting a patch.
 
 MIT license.
