@@ -2,11 +2,17 @@
 
 **Find slow frames, compare Unreal settings and build a coastal driving scene.**
 
-[Download v1.0.1](https://github.com/arthurguilherme18042013-lab/lendas-engine-tools/releases/tag/v1.0.1) · [Guia de instalação](GUIDE.md) · [Report a bug](https://github.com/arthurguilherme18042013-lab/lendas-engine-tools/issues/new)
+[**Testar no navegador**](https://arthurguilherme18042013-lab.github.io/lendas-engine-tools/) · [Download ZIP](https://github.com/arthurguilherme18042013-lab/lendas-engine-tools/archive/refs/heads/main.zip) · [Guia de instalação](GUIDE.md) · [Report a bug](https://github.com/arthurguilherme18042013-lab/lendas-engine-tools/issues/new)
 
 **Start in 30 seconds.** Extract the ZIP, open `index.html` in a modern browser and try the built-in synthetic demo. The dashboard is in Brazilian Portuguese. No server, account or Python installation required for the browser tools. All captures stay on your machine.
 
 **Teste com a gente.** Abra `example.csv` e depois `optimized.csv`. Experimente uma captura própria. Qual coluna faltou? Qual pico o painel não explicou? [Conte como foi](https://github.com/arthurguilherme18042013-lab/lendas-engine-tools/issues/new) com seu navegador, versão do motor e um exemplo fictício mínimo. Remova dados pessoais e caminhos privados.
+
+### Onde o jogo travou?
+
+Na demonstração a 60 FPS, escolha **Comparação** e clique no primeiro trecho lento. Use as setas no gráfico para examinar os quadros vizinhos. Mude para **Base** e observe como a duração das travadas muda. O relatório JSON inclui os cinco trechos com maior atraso de cada captura.
+
+At 60 FPS, two consecutive 30 ms frames exceed the budget by 26.67 ms in total. A single 40 ms frame exceeds it by 23.33 ms. The dashboard ranks the pair first. Each on-time frame ends a streak. Times include skipped warm-up frames, but those frames never contribute to the ranking. These are CSV-relative timestamps, not synchronized video timecodes.
 
 ### Offline dashboard
 

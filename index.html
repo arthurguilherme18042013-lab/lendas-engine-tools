@@ -29,6 +29,14 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600}details p{margin:
 pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--green);font-size:13px}footer{margin-top:22px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.bottom{grid-template-columns:1fr}.hero{background-position:33% center}#export{margin-left:0}}
 @media(max-width:520px){header span{display:none}article,section,.hero{padding:14px}article strong{font-size:25px}.hero{background-image:linear-gradient(#151920ce,#151920ed),url(chase.png)}}
+
+#episodes{margin-top:16px}
+#events{display:grid;gap:7px;margin:14px 0}
+#events button{display:grid;grid-template-columns:1fr 2fr 2fr 2fr;text-align:left;gap:8px;align-items:center}
+#events button[aria-pressed=true]{background:#24312a;border-color:var(--green)}
+#events b{color:var(--green);font-variant-numeric:tabular-nums}
+@media(max-width:600px){#events button{grid-template-columns:1fr 1fr}}
+footer a{color:var(--green)}
 </style>
 <header><b><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path fill="#baf760" d="M10 3h7L8 22h20l-3 6H0zM21 3h6l-7 15h-6zM30 3h4l-7 15h-4z"/></svg>LENDAS <span>ENGINE TOOLS</span></b><span>● &nbsp; PROCESSAMENTO LOCAL &nbsp; / &nbsp; 1.0</span></header>
 <main>
@@ -48,6 +56,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--green);font-size:13p
 <section><div class="row between"><h2>Estabilidade por quadro</h2><div class="legend"><span class="purple">● Base</span><span id="legendB" class="green">● Comparação</span><span id="budget"></span></div></div>
 <canvas id="plot" tabindex="0" role="img" aria-label="Tempos em milissegundos. Use as setas para navegar pelos quadros."></canvas>
 <div id="cursor" aria-live="polite"></div></section>
+<section id="episodes">
+<div class="row between"><h2>Onde o jogo travou?</h2><select id="track" aria-label="Captura para investigar"><option value="0">Base</option><option value="1">Comparação</option></select></div>
+<div id="totals" role="status"></div>
+<div id="events"></div>
+<small>Até cinco trechos com maior atraso acumulado acima da meta. O tempo começa no início do CSV. Selecione um trecho para localizar o pico no gráfico.</small>
+</section>
 <div class="bottom"><section><h2>Resumo da captura</h2><table id="table"></table></section>
 <section><span class="tag">UNREAL ENGINE</span><h2>O que testar primeiro</h2><p id="advice"></p><small id="timing"></small>
 <details open><summary>Montar um teste reversível</summary>
@@ -60,7 +74,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--green);font-size:13p
 <p>Use uma linha por quadro e tempos em milissegundos. Aceita vírgula, ponto e vírgula ou tabulação. Para números com vírgula decimal, separe as colunas por ponto e vírgula ou tabulação. Máximo de 16 MiB por arquivo. Os nomes GPU, GameThread e RenderThread são opcionais.</p>
 <p>FPS médio usa o tempo médio. O 1% low usa a média dos tempos do 1% mais lento. P99 é o tempo que cobre 99% dos quadros. Ao comparar comprimentos diferentes, o gráfico alinha números de quadro e cada resumo usa sua captura inteira.</p>
 <p>Confira a imagem no jogo. Diminuir a resolução pode reduzir nitidez e diminuir sombras pode alterar a iluminação. O valor de retorno depende do que você informar. O painel não executa comandos nem altera seu projeto.</p></details>
-<footer class="muted">Lendas Engine Tools · MIT · Dados processados neste navegador</footer>
+<footer class="muted">Lendas Engine Tools · MIT · Dados processados neste navegador · <a href="https://github.com/arthurguilherme18042013-lab/lendas-engine-tools/issues/new" target="_blank" rel="noopener noreferrer">Relatar um problema no GitHub</a></footer>
 </main>
 <script src="frames.js"></script><script src="panel.js"></script>
 </html>

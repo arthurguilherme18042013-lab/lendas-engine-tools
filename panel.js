@@ -54,7 +54,7 @@ function render(){
     const s=b||a;
     const verdict=Frames.verdict(a,b);
     $("verdict").textContent=(sample?"Exemplo fictício · ":"")+verdict;
-    payload={version:"1.0.1",synthetic:sample,target,skip,baseline:a,candidate:b,
+    payload={version:"1.1.0",synthetic:sample,target,skip,baseline:a,candidate:b,
       componentOrder:["GPU","GameThread","RenderThread"],advice:Frames.advice(s,target),verdict};
     $("results").hidden=false;
     $("export").disabled=false;
@@ -79,6 +79,9 @@ function render(){
     $("advice").textContent=payload.advice;
     $("timing").textContent=(s.late?"Médias nos quadros lentos":"Médias gerais")+" · "+
       s.timings.map((v,i)=>payload.componentOrder[i]+" "+(v===null?"—":fmt(v)+" ms")).join(" / ");
+    $("track").disabled=!b;
+    $("track").value=b?"1":"0";
+    showEpisodes();
     focusFrame=s.frame-skip-1;
     draw();
   } catch(err){
@@ -98,6 +101,27 @@ $("col").onchange=()=>{
     $("results").hidden=true;
     $("export").disabled=true;
   }
+};
+function showEpisodes(){
+  const {count,excessMs,top}=runs[+$("track").value].stats.episodes;
+  $("totals").textContent=count ? count+(count===1?" trecho lento":" trechos lentos")+" · "+fmt(excessMs,2)+" ms de atraso total" : "Todos os quadros ficaram dentro da meta.";
+  $("events").replaceChildren(...top.map(e=>{
+    const btn=document.createElement("button");
+    btn.innerHTML="<b>"+fmt(e.startMs/1000,3)+" s</b><span>Quadros "+e.first+"–"+e.last+"</span><span>Pico "+fmt(e.peakMs,2)+" ms</span><span>+"+fmt(e.excessMs,2)+" ms de atraso</span>";
+    btn.onclick=()=>{
+      focusFrame=e.peak-1-payload.skip;
+      draw();
+      plot.focus({preventScroll:true});
+      plot.scrollIntoView({block:"center"});
+    };
+    btn.dataset.peak=e.peak;
+    return btn;
+  }));
+}
+$("track").onchange=()=>{
+  showEpisodes();
+  focusFrame=runs[+$("track").value].stats.frame-1-payload.skip;
+  draw();
 };
 const plot=$("plot");
 let span=1, scale=1, paths=[];
@@ -144,6 +168,8 @@ function draw(){
   const base=ctx.getImageData(0,0,plot.width,plot.height);
   function inspect(i){
     focusFrame=Math.min(span-1,Math.max(0,i));
+    for(const btn of $("events").children)
+      btn.setAttribute("aria-pressed",String(+btn.dataset.peak===focusFrame+1+payload.skip));
     ctx.putImageData(base,0,0);
     ctx.fillStyle="#ffffff60";ctx.fillRect(X(focusFrame),12,1,h-37);
     $("cursor").textContent="Quadro "+(focusFrame+1+payload.skip)+"  ·  "+

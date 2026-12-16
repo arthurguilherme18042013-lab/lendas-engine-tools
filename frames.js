@@ -76,8 +76,37 @@ const Frames = (() => {
     });
     const stats={frames:n, fps:1000/mean(a), low:1000/mean(sorted.slice(-Math.ceil(n/100))),
       p99:sorted[Math.ceil(.99*n)-1], late:100*late/n, streak, worst,
-      frame:skip+a.indexOf(worst)+1, timings};
+      frame:skip+a.indexOf(worst)+1, timings, episodes:episodes(data.values,target,skip)};
     return {stats, a};
+  }
+
+  // Rank contiguous late frames by total time above budget. Keep the export bounded.
+  function episodes(values,target,skip=0) {
+    const budget=1000/target, top=[];
+    let elapsed=0, active=null, count=0, excess=0;
+    function finish(){
+      if(!active) return;
+      count++;
+      if(top.length<5 || active.excessMs>top[4].excessMs){
+        top.push(active);
+        top.sort((a,b)=>b.excessMs-a.excessMs);
+        if(top.length>5) top.pop();
+      }
+      active=null;
+    }
+    for(let i=0;i<values.length;i++){
+      const ms=values[i];
+      if(i>=skip && ms>budget){
+        if(!active) active={startMs:elapsed,first:i+1,peak:i+1,peakMs:ms,excessMs:0};
+        active.last=i+1;
+        if(ms>active.peakMs){active.peak=i+1;active.peakMs=ms;}
+        active.excessMs+=ms-budget;
+        excess+=ms-budget;
+      } else finish();
+      elapsed+=ms;
+    }
+    finish();
+    return {count,excessMs:excess,top};
   }
 
   function advice(s, target) {
@@ -127,6 +156,6 @@ const Frames = (() => {
       return "A média e o 1% low caíram. Restaure o valor original e repita a volta.";
     return "Resultado inconclusivo. Repita o teste sem alterar outros parâmetros.";
   }
-  return {parse,analyze,advice,plan,demo,verdict};
+  return {parse,analyze,episodes,advice,plan,demo,verdict};
 })();
 if (typeof module !== "undefined") module.exports=Frames;

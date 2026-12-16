@@ -71,3 +71,22 @@ test("demo paired samples",()=>{
   assert.equal(a.a.length,720);
   assert.ok(a.stats.late>b.stats.late);
 });
+
+test("rank sustained delays above isolated spikes and flush final streak",()=>{
+  const r=F.episodes([40,10,30,30],60);
+  assert.equal(r.count,2);
+  assert.deepEqual(r.top.map(e=>[e.first,e.last,e.peak,e.startMs]),[[3,4,3,50],[1,1,1,0]]);
+  assert.ok(Math.abs(r.excessMs-50)<1e-8);
+});
+test("warm-up keeps original clock and peak frame",()=>{
+  const r=measure("FrameTime\n50\n20\n31",1).episodes;
+  assert.equal(r.top[0].startMs,50);
+  assert.equal(r.top[0].peak,3);
+  assert.equal(r.top[0].first,2);
+});
+test("exact budget breaks a streak, ties stay chronological and export is bounded",()=>{
+  const r=F.episodes(Array(8).fill([11,10]).flat(),100);
+  assert.equal(r.count,8);
+  assert.deepEqual(r.top.map(e=>e.first),[1,3,5,7,9]);
+  assert.deepEqual(F.episodes([10],100),{count:0,excessMs:0,top:[]});
+});
