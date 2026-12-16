@@ -1,8 +1,53 @@
 # Lendas Engine Tools
 
-A tiny offline frame pacing analyzer for game developers. Compare two CSV captures, spot frame spikes and measure how often you miss a target. Python 3.9+ and the standard library. No uploads, engine plugins or dependencies.
+**Build a coastal driving scene. Compare tire slip. Find slow frames.**
 
-## Quick start
+![Cobalt coupe on a Brazilian beachfront avenue, rendered in Blender](chase.png)
+
+| Coastal layout | Side tracking |
+| --- | --- |
+| ![Generated coast](crane.png) | ![Coupe with a rear wing](side.png) |
+
+These are Blender renders from frame 64 of the included example. All geometry is generated locally. No game files, paid assets, external packages or network connection required after download.
+
+## Studio · Blender 5.2
+
+Download the repository, extract it and run from its root. Replace `blender` with the path to your Blender executable if necessary. Choose a **new** output directory for each run.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P studio.py -- --out demo --camera chase --wing --preview
+```
+
+Open `demo/coast.blend`, switch to camera view and play frames 1–145. The six-second animation runs at 24 fps. The optional PNG uses Cycles. Omit `--preview` to save only the editable scene. Use a separate background process as shown above. Studio initializes an empty scene in that process.
+
+| Option | What changes |
+| --- | --- |
+| `--seed 86 --blocks 5` | Reproducible buildings, shops and palms. Choose 3–12 blocks. |
+| `--paint cobalt` | Also accepts mango, cherry or lagoon. Add `--wing` for a spoiler. |
+| `--camera crane` | Aerial view by default. Try side or chase. |
+| `--grip 1` | Scale lateral grip from 0.5 to 1.5 in Studio. |
+| `--no-slide` | Disable the brief rear grip reduction during the lane change. |
+
+## Experimento de direção
+
+Para recriar as imagens, use o comando acima com `--camera chase`, `--camera side` ou `--camera crane`. Troque também o nome da pasta em `--out`. A avenida, a ciclovia e o calçadão seguem o eixo X. A praia curva fica no lado negativo de Y. Cada unidade representa um metro.
+
+Para comparar a mesma manobra com e sem freio de mão, use apenas Python 3.9 ou superior. Não é necessário abrir o Blender.
+
+```sh
+python coast.py > slide.csv
+python coast.py --no-slide > control.csv
+```
+
+Compare o máximo absoluto de `lateral_m_s` nos dois CSVs. Com aderência 1, a velocidade lateral de pico nesta demonstração é de aproximadamente 0,88 m/s com freio de mão e 0,21 m/s sem ele. A coluna `yaw_rad` registra a orientação em radianos. Esses dados descrevem movimento e não devem ser usados como tempos de quadro.
+
+O modelo plano de dois eixos integra dez passos por quadro, limita as forças laterais e reduz a aderência traseira com o freio de mão. A manobra é pré-programada. O exemplo é um protótipo visual e não simula colisões, suspensão ou física de pneus calibrada. Para testar controles próprios, importe `Car` de `coast.py` e chame `step(1/240, steer, throttle, brake, handbrake, grip)` com direção em radianos e pedais entre 0 e 1.
+
+## Frame pacing · Python 3.9+
+
+Compare two CSV captures, spot frame spikes and measure how often you miss a target. Uses the standard library.
+
+### Quick start
 
 ```sh
 python lendas.py example.csv --compare optimized.csv --target 60
