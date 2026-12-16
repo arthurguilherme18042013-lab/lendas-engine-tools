@@ -1,4 +1,4 @@
-# Instalação · Lendas Engine Tools 1.0.0
+# Instalação · Lendas Engine Tools 1.0.1
 
 1. Baixe o ZIP na [página de versões](https://github.com/arthurguilherme18042013-lab/lendas-engine-tools/releases).
 2. Extraia a pasta inteira. Mantenha index.html, frames.js, panel.js e chase.png juntos.
@@ -12,6 +12,8 @@ Clique em **Abrir CSV base** e escolha example.csv. Use **Comparar CSV** para se
 **Relatório JSON** salva métricas agregadas, meta, descarte inicial e sugestões. O arquivo não contém os nomes das capturas nem os dados quadro a quadro. O processamento fica na máquina.
 
 ## Diagnóstico da Unreal
+
+Desde a versão 1.0.1 o painel reconhece GPUTime, GameThreadTime e RenderThreadTime, além dos nomes curtos. Aceita contadores acrescentados ao fim das linhas quando o CSV termina com o cabeçalho completo e a marca [HasHeaderRowAtEnd],1. A ordem das colunas iniciais deve permanecer igual.
 
 Use uma cópia de teste ou uma sessão de desenvolvimento com console habilitado. Para obter arquivos do [CSV Profiler da Epic](https://dev.epicgames.com/documentation/en-us/unreal-engine/csv-profiler?application_version=4.27), experimente `csvprofile start` e `csvprofile stop`. Procure em Saved/Profiling/CSV. A disponibilidade e os nomes das colunas variam por versão, build e plataforma. O painel aceita tabelas compatíveis de outros motores também.
 

@@ -4,6 +4,17 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const F=require("./frames.js");
 const measure=(csv,skip=0)=>F.analyze(F.parse(csv),60,skip).stats;
+test("UE appends counters and adds a complete header at the end",()=>{
+  const h="EVENTS,FrameTime,GPUTime,GameThreadTime,RenderThreadTime";
+  const a=measure([h,",10,9,4,5",",24,22,4,6,7",h+",Count","[HasHeaderRowAtEnd],1"].join("\n"));
+  assert.equal(a.frames,2);
+  assert.deepEqual(a.timings,[22,4,6]);
+});
+test("do not silently accept shifted, unmarked or truncated rows",()=>{
+  assert.throws(()=>measure("FrameTime,GPU\n12,1,3\nGPU,FrameTime,Count\n[HasHeaderRowAtEnd],1"));
+  assert.throws(()=>measure("FrameTime,GPU\n12,1,3"));
+  assert.throws(()=>measure("FrameTime,GPU\n12"));
+});
 test("a higher average can mask worse pacing",()=>{
   const a=F.analyze(F.demo(false),60,0).stats;
   assert.match(F.verdict(a,{...a,fps:a.fps+10,low:a.low/2}),/pioraram/);

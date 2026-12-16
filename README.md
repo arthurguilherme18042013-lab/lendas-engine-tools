@@ -2,7 +2,7 @@
 
 **Find slow frames, compare Unreal settings and build a coastal driving scene.**
 
-[Download v1.0.0](https://github.com/arthurguilherme18042013-lab/lendas-engine-tools/releases/tag/v1.0.0) · [Guia de instalação](GUIDE.md) · [Report a bug](https://github.com/arthurguilherme18042013-lab/lendas-engine-tools/issues/new)
+[Download v1.0.1](https://github.com/arthurguilherme18042013-lab/lendas-engine-tools/releases/tag/v1.0.1) · [Guia de instalação](GUIDE.md) · [Report a bug](https://github.com/arthurguilherme18042013-lab/lendas-engine-tools/issues/new)
 
 **Start in 30 seconds.** Extract the ZIP, open `index.html` in a modern browser and try the built-in synthetic demo. The dashboard is in Brazilian Portuguese. No server, account or Python installation required for the browser tools. All captures stay on your machine.
 

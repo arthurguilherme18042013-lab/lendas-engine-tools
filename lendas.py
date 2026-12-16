@@ -22,9 +22,11 @@ def read_frames(path, column="FrameTime"):
         for row in rows:
             if not row or not any(cell.strip() for cell in row):
                 continue
-            if row[0].strip().casefold() == "[metadata]":
+            if row[0].strip().casefold() in ("[metadata]", "[hasheaderrowatend]"):
                 break
-            if [cell.strip().casefold() for cell in row] == header:
+            if row[index:index+1] and row[index].strip().casefold() == column.casefold() and [
+                cell.strip().casefold() for cell in row[:len(header)]
+            ] == header:
                 continue
             try:
                 cell = row[index].strip()

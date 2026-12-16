@@ -24,7 +24,18 @@ const Frames = (() => {
     const index = header.indexOf(key);
     if (!key || index<0 || index !== header.lastIndexOf(key))
       throw Error("Confira o nome da coluna de tempo em ms. Ela precisa aparecer uma vez.");
-    const columns = ["gpu","gamethread","renderthread"].map(k=>header.indexOf(k));
+    // UE may append counters during a capture and repeat the expanded header at the end.
+    const dynamic=/^\[HasHeaderRowAtEnd\][,;\t]1(?:[,;\t]|$)/i.test(lines[lines.length-1]);
+    let width=header.length;
+    if (dynamic) {
+      lines.pop();
+      const endHeader=split(lines.pop()||"",sep).map(s=>s.toLowerCase());
+      if (!header.every((name,i)=>name===endHeader[i]))
+        throw Error("Cabeçalho final incompatível. Verifique a ordem das colunas.");
+      width=endHeader.length;
+    }
+    const columns = ["gpu","gamethread","renderthread"].map(k=>
+      header.includes(k) ? header.indexOf(k) : header.indexOf(k+"time"));
     const values = [], components = columns.map(()=>[]);
     const number = s => {
       const value = sep === "," ? s : s?.replace(",",".");
@@ -36,7 +47,7 @@ const Frames = (() => {
       if (row[0].toLowerCase()==="[metadata]") break;
       if (row.length===header.length && row.every((v,j)=>v.toLowerCase()===header[j])) continue;
       const ms = number(row[index]);
-      if (row.length!==header.length || !Number.isFinite(ms) || ms<=0 || ms>3600000 || ms<.00001)
+      if (row.length<header.length || row.length>width || !Number.isFinite(ms) || ms<=0 || ms>3600000 || ms<.00001)
         throw Error("Linha "+(i+1)+" inválida. Confira o separador e o tempo em ms.");
       values.push(ms);
       columns.forEach((j,k)=>components[k].push(number(row[j])));

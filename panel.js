@@ -54,7 +54,7 @@ function render(){
     const s=b||a;
     const verdict=Frames.verdict(a,b);
     $("verdict").textContent=(sample?"Exemplo fictício · ":"")+verdict;
-    payload={version:"1.0.0",synthetic:sample,target,skip,baseline:a,candidate:b,
+    payload={version:"1.0.1",synthetic:sample,target,skip,baseline:a,candidate:b,
       componentOrder:["GPU","GameThread","RenderThread"],advice:Frames.advice(s,target),verdict};
     $("results").hidden=false;
     $("export").disabled=false;

@@ -17,6 +17,10 @@ class FrameTests(unittest.TestCase):
     def test_decimal_comma(self):
         self.assertEqual(self.read("FrameTime;ID\n12,3;1"), [12.3])
 
+    def test_unreal_extended_header(self):
+        text = "Events,FrameTime\n,10\n,20,2\nEvents,FrameTime,Count\n[HasHeaderRowAtEnd],1"
+        self.assertEqual(self.read(text), [10, 20])
+
     def test_invalid(self):
         for bad in ["nan", "inf", "0", "-1", "oops"]:
             with self.assertRaisesRegex(ValueError, "line 2"):
